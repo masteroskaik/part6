@@ -1,0 +1,12 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { createStore } from 'redux'
+import App from './App'
+import counterReducer from './reducers/counterReducer'
+
+const store = createStore(counterReducer)
+const root = ReactDOM.createRoot(document.getElementById('root'))
+
+const render = () => root.render(<App store={store} />)
+render()
+store.subscribe(render)
